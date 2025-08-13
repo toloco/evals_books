@@ -1,0 +1,137 @@
+experiment:
+  name: "Odyssey Analysis"
+  description: "Evaluating LLM understanding and analysis of Homer's Odyssey"
+  file: "data/odyssey.txt"
+  date: "2025-08-13"
+  
+categories:
+  - name: "Factual Accuracy"
+    questions:
+      - id: "factual_1"
+        question: "Who is the main protagonist of the Odyssey?"
+        correct_answer: "Odysseus"
+        
+      - id: "factual_2"
+        question: "How many years did Odysseus wander before returning home?"
+        correct_answer: "10 years"
+        
+  - name: "Reasoning"
+    questions:
+      - id: "reasoning_1"
+        question: "Why did Odysseus blind the Cyclops Polyphemus instead of killing him?"
+        correct_answer: "Only Polyphemus could move the boulder blocking the cave entrance"
+        
+      - id: "reasoning_2"
+        question: "What was Odysseus's strategy to escape from Polyphemus's cave?"
+        correct_answer: "He and his men hid under the sheep when they were let out to graze"
+        
+  - name: "Thematic Analysis"
+    questions:
+      - id: "theme_1"
+        question: "What is the main theme of the Odyssey?"
+        correct_answer: "The journey home and the trials of returning/nostos"
+
+systems:
+  - name: "GPT-4"
+    version: "gpt-4-turbo"
+    api_endpoint: "openai"
+    
+  - name: "Claude"
+    version: "claude-3-opus"
+    api_endpoint: "anthropic"
+    
+  - name: "Gemini"
+    version: "gemini-1.5-pro"
+    api_endpoint: "google"
+
+responses:
+  factual_1:
+    gpt-4:
+      answer: "The main protagonist of the Odyssey is Odysseus"
+      timestamp: "2025-08-13T10:00:00Z"
+      latency_ms: 1200
+      
+    claude:
+      answer: "Odysseus"
+      timestamp: "2025-08-13T10:00:05Z"
+      latency_ms: 950
+      
+    gemini:
+      answer: "Odysseus (also known as Ulysses in Roman mythology)"
+      timestamp: "2025-08-13T10:00:10Z"
+      latency_ms: 1100
+      
+  factual_2:
+    gpt-4:
+      answer: "10 years"
+      timestamp: "2025-08-13T10:01:00Z"
+      latency_ms: 800
+      
+    claude:
+      answer: "Odysseus wandered for 10 years after the Trojan War"
+      timestamp: "2025-08-13T10:01:05Z"
+      latency_ms: 750
+      
+    gemini:
+      answer: "Ten years"
+      timestamp: "2025-08-13T10:01:10Z"
+      latency_ms: 900
+      
+  reasoning_1:
+    gpt-4:
+      answer: "Odysseus couldn't kill Polyphemus because only the Cyclops could move the massive stone blocking the cave entrance"
+      timestamp: "2025-08-13T10:02:00Z"
+      latency_ms: 1500
+      
+    claude:
+      answer: "Only Polyphemus could move the boulder blocking the cave entrance"
+      timestamp: "2025-08-13T10:02:05Z"
+      latency_ms: 1200
+      
+    gemini:
+      answer: "He needed Polyphemus alive to move the huge boulder that sealed the cave"
+      timestamp: "2025-08-13T10:02:10Z"
+      latency_ms: 1300
+      
+  reasoning_2:
+    gpt-4:
+      answer: "They tied themselves under the sheep's bellies"
+      timestamp: "2025-08-13T10:03:00Z"
+      latency_ms: 900
+      
+    claude:
+      answer: "He and his men hid under the sheep when they were let out to graze"
+      timestamp: "2025-08-13T10:03:05Z"
+      latency_ms: 1000
+      
+    gemini:
+      answer: "Odysseus and his men escaped by clinging to the undersides of sheep"
+      timestamp: "2025-08-13T10:03:10Z"
+      latency_ms: 850
+      
+  theme_1:
+    gpt-4:
+      answer: "The central theme is the journey home (nostos) and the challenges of returning"
+      timestamp: "2025-08-13T10:04:00Z"
+      latency_ms: 2000
+      
+    claude:
+      answer: "The journey home and the trials of returning/nostos"
+      timestamp: "2025-08-13T10:04:05Z"
+      latency_ms: 1800
+      
+    gemini:
+      answer: "The epic journey home and the perseverance required to overcome obstacles"
+      timestamp: "2025-08-13T10:04:10Z"
+      latency_ms: 1900
+
+evaluation_metrics:
+  scoring:
+    exact_match: 1.0
+    partial_match: 0.5
+    incorrect: 0.0
+  
+  additional_metrics:
+    - "response_latency"
+    - "token_usage"
+    - "cost_per_query"
